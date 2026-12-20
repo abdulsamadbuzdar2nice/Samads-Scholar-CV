@@ -1,3 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' http://127.0.0.1:11434 https://api.crossref.org; worker-src 'self' blob:; font-src 'self' data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><title>ScholarCV</title><link rel="stylesheet" href="style.css"></head><body><header><strong>ScholarCV</strong><span>PRIVATE BY DESIGN</span></header><main><h1>Your research. Your career. Your privacy.</h1><p>Review your academic CV on your own device. No account or analytics. Optional DOI lookup sends only the DOI to Crossref.</p><section><h2>1. Your academic profile</h2><label>Target role<select id="role"><option>PhD applicant</option><option>Postdoctoral researcher</option><option>Faculty</option><option>Industry researcher</option></select></label><label>CV text (paste or import a document)<textarea id="cv" rows="12" placeholder="Paste your CV here…"></textarea></label><label>Import PDF, DOCX or TXT<input id="file" type="file" accept=".txt,.pdf,.docx"></label><label>Job description (optional)<textarea id="job" rows="5"></textarea></label></section><section><h2>2. Customize review weights</h2><div id="weights"></div><button id="review">Review my CV</button> <button id="clear" class="secondary">Clear private data</button></section><section id="result" hidden aria-live="polite"><h2>3. Review results</h2><div id="score"></div><div id="details"></div><button id="download">Download feedback</button></section><section><h2>4. Academic CV builder</h2><label>Name<input id="name" autocomplete="off"></label><label>Contact and professional links<textarea id="contact"></textarea></label><label>Education<textarea id="education"></textarea></label><label>Research experience<textarea id="research"></textarea></label><label>Publications<textarea id="publications"></textarea></label><label>Skills<textarea id="skills"></textarea></label><label>Teaching, awards and service<textarea id="service"></textarea></label><button id="build">Build CV and review</button> <button id="exportcv">Export CV as text</button><button id="printcv" class="secondary">Print / save PDF</button></section><section><h2>5. Optional local AI review</h2><p>Requires Ollama running on this device. Enabling sends your CV and job description to the local Ollama process, which may retain logs. Use a locally installed model, not a cloud model.</p><label>Local model<input id="model" value="qwen2.5:3b"></label><label><input type="checkbox" id="consent"> I consent to sending my text to my local Ollama instance.</label><button id="ai">Run local AI review</button><pre id="aiout" aria-live="polite"></pre></section><section id="advanced"><h2>6. Writing & job requirement analysis</h2><p>Enter one requirement per line in the job description for literal phrase matching.</p><button id="advancedReview">Analyze writing and requirements</button><pre id="advancedOut" aria-live="polite"></pre></section><section><h2>7. Compare CV versions</h2><label>Previous CV<textarea id="before" rows="6"></textarea></label><button id="compare">Compare with current CV</button><pre id="compareOut" aria-live="polite"></pre></section><section><h2>8. Academic application assistant</h2><label>Document type<select id="docType"><option>Cover letter</option><option>Research statement</option><option>Interview preparation</option></select></label><label>Target position and institution<input id="target"></label><p>Uses the name and research experience entered in the CV builder. Drafts contain placeholders for your own verified details.</p><button id="generate">Generate draft</button><button id="copyDraft" class="secondary">Copy draft</button><pre id="draftOut"></pre><p id="copyStatus" aria-live="polite"></p></section><section><h2>9. Publication DOI lookup</h2><label>DOI<input id="doi" placeholder="10.xxxx/xxxxx"></label><label><input type="checkbox" id="doiConsent"> Send this DOI to Crossref (external service)</label><button id="verify">Check DOI record</button><pre id="doiOut" aria-live="polite"></pre></section><section><h2>10. Appearance</h2><label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label></section><p class="note">Scores measure detectable CV content, not scholarly merit, hiring probability or ATS compatibility. Optional DOI lookup checks bibliographic records only.</p></main><footer>ScholarCV · Open-source academic CV reviewer</footer><script type="module" src="app.js"></script><script type="module" src="advanced.js"></script></body></html>
-<footer style="text-align:center;padding:30px 15px;margin-top:30px;border-top:1px solid #8885;"><h2>Samad's Scholar CV</h2><p>Advanced Academic CV &amp; Career Development Platform</p><strong>Designed &amp; Developed by Abdul Samad</strong><p><a href="mailto:samad2nice@gmail.com">samad2nice@gmail.com</a></p><small>© 2026 Abdul Samad</small></footer>
-<script>document.title="Samad's Scholar CV";document.querySelectorAll('h1').forEach(h=>{if(/scholar/i.test(h.textContent))h.textContent="Samad's Scholar CV";});</script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' http://127.0.0.1:11434 https://api.crossref.org; worker-src 'self' blob:; font-src 'self' data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Samad's Scholar CV</title>
+<meta name="author" content="Abdul Samad">
+<meta name="description" content="Advanced academic CV and career development platform designed by Abdul Samad.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<strong>Samad's Scholar CV</strong>
+<span>PRIVATE BY DESIGN</span>
+</header>
+<main>
+<h1>Samad's Scholar CV</h1>
+<h2>Advanced Academic CV &amp; Career Development Platform</h2>
+<p><strong>Designed &amp; Developed by Abdul Samad</strong></p>
+<p>Contact: <a href="mailto:samad2nice@gmail.com">samad2nice@gmail.com</a></p>
+<p>Your research. Your career. Your privacy.</p>
+<p>Review your academic CV on your own device. No account or analytics. Optional DOI lookup sends only the DOI to Crossref.</p>
+<section>
+<h2>1. Your academic profile</h2>
+<label>Target role<select id="role"><option>PhD applicant</option><option>Postdoctoral researcher</option><option>Faculty</option><option>Industry researcher</option></select></label>
+<label>CV text (paste or import a document)<textarea id="cv" rows="12" placeholder="Paste your CV here…"></textarea></label>
+<label>Import PDF, DOCX or TXT<input id="file" type="file" accept=".txt,.pdf,.docx"></label>
+<label>Job description (optional)<textarea id="job" rows="5"></textarea></label>
+</section>
+<section>
+<h2>2. Customize review weights</h2>
+<div id="weights"></div>
+<button id="review">Review my CV</button>
+<button id="clear" class="secondary">Clear private data</button>
+</section>
+<section id="result" hidden aria-live="polite">
+<h2>3. Review results</h2>
+<div id="score"></div>
+<div id="details"></div>
+<button id="download">Download feedback</button>
+</section>
+<section>
+<h2>4. Academic CV builder</h2>
+<label>Name<input id="name" autocomplete="off"></label>
+<label>Contact and professional links<textarea id="contact"></textarea></label>
+<label>Education<textarea id="education"></textarea></label>
+<label>Research experience<textarea id="research"></textarea></label>
+<label>Publications<textarea id="publications"></textarea></label>
+<label>Skills<textarea id="skills"></textarea></label>
+<label>Teaching, awards and service<textarea id="service"></textarea></label>
+<button id="build">Build CV and review</button>
+<button id="exportcv">Export CV as text</button>
+<button id="printcv" class="secondary">Print / save PDF</button>
+</section>
+<section>
+<h2>5. Optional local AI review</h2>
+<p>Requires Ollama running on this device. Enabling sends your CV and job description to the local Ollama process, which may retain logs. Use a locally installed model, not a cloud model.</p>
+<label>Local model<input id="model" value="qwen2.5:3b"></label>
+<label><input type="checkbox" id="consent"> I consent to sending my text to my local Ollama instance.</label>
+<button id="ai">Run local AI review</button>
+<pre id="aiout" aria-live="polite"></pre>
+</section>
+<section id="advanced">
+<h2>6. Writing &amp; job requirement analysis</h2>
+<p>Enter one requirement per line in the job description for literal phrase matching.</p>
+<button id="advancedReview">Analyze writing and requirements</button>
+<pre id="advancedOut" aria-live="polite"></pre>
+</section>
+<section>
+<h2>7. Compare CV versions</h2>
+<label>Previous CV<textarea id="before" rows="6"></textarea></label>
+<button id="compare">Compare with current CV</button>
+<pre id="compareOut" aria-live="polite"></pre>
+</section>
+<section>
+<h2>8. Academic application assistant</h2>
+<label>Document type<select id="docType"><option>Cover letter</option><option>Research statement</option><option>Interview preparation</option></select></label>
+<label>Target position and institution<input id="target"></label>
+<p>Uses the name and research experience entered in the CV builder. Drafts contain placeholders for your own verified details.</p>
+<button id="generate">Generate draft</button>
+<button id="copyDraft" class="secondary">Copy draft</button>
+<pre id="draftOut"></pre>
+<p id="copyStatus" aria-live="polite"></p>
+</section>
+<section>
+<h2>9. Publication DOI lookup</h2>
+<label>DOI<input id="doi" placeholder="10.xxxx/xxxxx"></label>
+<label><input type="checkbox" id="doiConsent"> Send this DOI to Crossref (external service)</label>
+<button id="verify">Check DOI record</button>
+<pre id="doiOut" aria-live="polite"></pre>
+</section>
+<section>
+<h2>10. Appearance</h2>
+<label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</section>
+<p class="note">Scores measure detectable CV content, not scholarly merit, hiring probability or ATS compatibility. Optional DOI lookup checks bibliographic records only.</p>
+</main>
+<footer>
+<h2>Samad's Scholar CV</h2>
+<p>Advanced Academic CV &amp; Career Development Platform</p>
+<p><strong>Designed &amp; Developed by Abdul Samad</strong></p>
+<p>Contact: <a href="mailto:samad2nice@gmail.com">samad2nice@gmail.com</a></p>
+<p>Free | Open Source | Privacy First</p>
+<small>© 2026 Abdul Samad</small>
+</footer>
+<script type="module" src="app.js"></script>
+<script type="module" src="advanced.js"></script>
+</body>
+</html>
