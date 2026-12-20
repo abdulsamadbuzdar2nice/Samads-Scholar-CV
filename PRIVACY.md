@@ -1,0 +1,2 @@
+# Privacy
+CVs and job descriptions are processed in browser memory by default; no analytics, accounts or database. The hosting provider can receive normal page request metadata. Optional AI sends text to the local Ollama endpoint only after consent; its configuration and logs are outside the application's control. Clear removes visible data and aborts pending requests, but cannot guarantee secure memory erasure. Exported files remain on your device. Browser extensions, compromised dependencies and operating systems remain risks.

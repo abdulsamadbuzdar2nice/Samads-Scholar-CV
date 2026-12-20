@@ -1,0 +1,18 @@
+{
+  "name": "samads-scholar-cv",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "mammoth": "^1.9.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0"
+  }
+}
