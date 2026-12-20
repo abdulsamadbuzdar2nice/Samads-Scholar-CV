@@ -1,5 +1,5 @@
 // Set this only after creating your own GoatCounter account.
-const SITE_CODE = '';
+const SITE_CODE = 'samadscholarcv';
 const $ = id => document.getElementById(id);
 let enabled = false, sentVisit = false, sentReview = false;
 const base = /^[a-z0-9][a-z0-9-]*$/.test(SITE_CODE) ? `https://${SITE_CODE}.goatcounter.com` : '';
