@@ -30,3 +30,44 @@ const extraChecks = [
 ];
 rules.forEach((r,i)=>r[2].push(...extraChecks[i]));
 
+// Personalized CV improvement report
+$('review').addEventListener('click',()=>{
+const cv=$('cv').value.trim();
+if(cv.length<40||$('result').hidden)return;
+const old=document.getElementById('improvement-report');
+if(old)old.remove();
+const suggestions=[];
+const checks=[
+[/\b(thesis|dissertation)\b/i,'Education: Include your thesis title and research specialization, if applicable.'],
+[/\b(?:19|20)\d{2}\s*[-–]\s*(?:\d{4}|present|ongoing)/i,'Dates: Include start and completion dates for relevant positions and degrees.'],
+[/\b(developed|investigated|designed|evaluated|conducted)\b/i,'Research: Use specific action verbs to explain your individual contributions.'],
+[/\b\d+(?:\.\d+)?\s*(?:%|samples|participants|datasets|fold)/i,'Impact: Include measurable and verified research outcomes where relevant.'],
+[/10\.\d{4,9}\/\S+/i,'Publications: Include DOI links where available.'],
+[/\b(first author|corresponding author|co-author)\b/i,'Authorship: Clarify relevant authorship contributions.'],
+[/\b(skills|competencies|expertise)\b/i,'Skills: Add a dedicated technical and research skills section.'],
+[/\b(teaching|mentoring|supervision)\b/i,'Teaching: Include teaching or mentoring experience if applicable.'],
+[/\b(award|grant|scholarship|fellowship)\b/i,'Achievements: Include relevant awards and funding if applicable.'],
+[/\b(orcid|google scholar|linkedin)\b/i,'Professional profiles: Add relevant academic profile links.']
+];
+checks.forEach(([re,msg])=>{if(!re.test(cv))suggestions.push(msg);});
+const weak=[[/worked on/gi,'Replace vague wording such as worked on with a specific action and contribution.'],[/responsible for/gi,'Describe what you accomplished instead of only listing responsibilities.'],[/helped with/gi,'Explain your individual contribution and the methods used.'],[/hardworking|team player/gi,'Support generic personal qualities with concrete examples.']];
+weak.forEach(([re,msg])=>{if(re.test(cv))suggestions.push(msg);});
+const panel=document.createElement('section');
+panel.id='improvement-report';
+panel.className='metric';
+const heading=document.createElement('h2');
+heading.textContent='Personalized CV Improvement Report';
+panel.append(heading);
+const intro=document.createElement('p');
+intro.textContent=suggestions.length+' potential improvements detected. Apply only relevant and truthful suggestions.';
+panel.append(intro);
+const list=document.createElement('ol');
+suggestions.forEach(msg=>{const li=document.createElement('li');li.textContent=msg;list.append(li);});
+panel.append(list);
+const example=document.createElement('p');
+example.textContent='Suggested writing structure: Investigated [topic] using [method] to achieve [verified outcome].';
+panel.append(example);
+$('details').append(panel);
+report+='\nPERSONALIZED IMPROVEMENT REPORT\n'+suggestions.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n'+example.textContent+'\n';
+});
+
