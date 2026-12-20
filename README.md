@@ -3,3 +3,6 @@ Upload the contents of this folder (not the enclosing folder) to the existing re
 
 ## Version 4.0
 Upload the extracted files to the repository root, replacing matching files. Keep the existing Pages workflow or use the included workflow. Set Pages source to GitHub Actions. The detailed review uses role-weighted heuristic indicators, evidence excerpts, writing and consistency flags, reported impact, job term overlap, and optional batch DOI lookup. Print the report to save as PDF. Local AI remains optional. No semantic model is bundled. Scores are not hiring predictions. OpenAlex integration is not included.
+
+## Version 4.1 analytics setup
+Create your own account at https://www.goatcounter.com/signup. Set SITE_CODE in analytics.js to your actual site code (not the full URL). Enable “Allow adding visitor counts on your website” in GoatCounter settings. Deploy and opt in on the website to test. Only consenting visits are measured; review sessions are at most one event per page load, not a count of documents or unique people. Public counts may be cached for up to four hours. The private dashboard provides traffic breakdowns. No third-party JavaScript is loaded. If counters are unavailable, check public counter settings and browser blockers.
