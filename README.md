@@ -1,14 +1,2 @@
-# Samad's Scholar CV 2.0
-Privacy-first academic CV review, builder and job keyword matching. Rule-based scores are not validated hiring or ATS predictions.
-
-## Run
-Install Node 22, then `npm install` and `npm run dev`. Open the printed localhost URL. `npm run build` produces a static site in dist. PDF.js and Mammoth are bundled locally. Scanned PDFs need external OCR. Review extracted text for accuracy.
-
-## GitHub Pages
-Create a repository, upload this directory, and select Settings > Pages > GitHub Actions. The included workflow builds and deploys on main. Do not commit real CVs.
-
-## Optional local AI
-Install Ollama and run `ollama pull qwen2.5:3b`. Use the local development site. Configure Ollama to allow only the exact local site origin if necessary, e.g. `OLLAMA_ORIGINS=http://127.0.0.1:5173`. Never expose Ollama publicly. Hosted sites may be blocked by browser local-network policies. Do not use cloud-backed models. The application cannot independently verify model locality.
-
-## Limitations
-No verified publication lookup, OCR, real ATS simulation, or independent security audit. Export is plain text or browser print-to-PDF. AI output may be inaccurate. Dependency installation and full browser testing are required before release.
+# Samad's Scholar AI v3.0
+Upload the contents of this folder (not the enclosing folder) to the existing repository root. Preserve the existing working GitHub Pages workflow or replace it with the included deploy.yml; do not keep duplicate deployment workflows. Run npm install, npm test, npm run build. GitHub Pages source should be GitHub Actions. CV scoring is a heuristic checklist, not validated academic merit or ATS assessment. PDF/DOCX/TXT parsing, CV builder, optional Ollama, writing flags, literal job requirement checks, CV comparison, template drafts and opt-in Crossref lookup are included. OCR, semantic AI, Word export and ORCID/OpenAlex are not implemented. Local Ollama requires compatible browser/network/CORS configuration. Full browser/build testing requires installed dependencies.
